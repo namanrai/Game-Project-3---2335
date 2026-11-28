@@ -10,6 +10,11 @@ public class ComputerStatus : MonoBehaviour{
 
     void Awake() { render = GetComponent<SpriteRenderer>(); }
 
+    void Start()
+    {
+        Debug.Log(name + " has level index " + level);
+    }
+
     void Update(){
         bool done = forceDone || ProgressTracker.levelCheck[level];
         render.color = Color.Lerp(render.color, done ? online : offline, Time.deltaTime * 5f);
